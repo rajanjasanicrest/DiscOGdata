@@ -16,6 +16,18 @@ class HDCDReleasesSpider(scrapy.Spider):
         'zZaFIHWHmXNhFbFXzIsuAwGMntcsIfmLOoTzaMTM',
         'XSciRovaefoXkSYWYacJPLdFBeHTMmFjEqWglzfW',
         'ehyUVQwoDccixQvjndZJtLObcrIPFFrGtmlHoPDD',
+        'tftkOeWVMLLGeZjjNuYakywofCbqPhofSknKjyiw',
+        'SwGOEacOJRBbRnIsiiaaKIuyuKMSrHAAuFeCrReg',
+        'OkNqNIphTzSgnQPDEpWUGrxrNjrJatXviqWPvxJQ',
+        'dUDCFIDjXmIXrXPZjFOkwLntIqNweYaHJjgIakmv',
+        'QVnIdFnauuhvFhLhQcHNwSLXBBrXqEeDSutsLPGk',
+        'evgflzFHygHckPLMluhhQoagteyxaAuweAENUwDl',
+        'YsOoNdxWgYaNIAWfcNPuGPkccKFHRdqBLgLlrTpx',
+        'ApqQcGKmmTMAZywaRpIWEYlNqMjCsoYfwVXmuiEa',
+        'xvWqYzwZBgoexfBXhZgXVUNmQwJWNKQgVTrmmmbL',
+        'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
+        'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
+        'pkIdJAKWaBMSLPGYKrHfFlozePcIwpjtFiquuSIe',
         # Add more tokens here as needed
     ]
     
@@ -157,9 +169,19 @@ class HDCDReleasesSpider(scrapy.Spider):
     
     def parse_release(self, response):
         """Parse release details and fetch artist information"""
+        release_id = response.meta.get('release_id')
+        release_url_from_meta = response.meta.get('release_url')
+
+        if response.status == 404:
+            self.logger.warning(f'Release {release_id} returned 404. Yielding fallback item.')
+            item = HDCDReleaseItem()
+            item['release_url'] = release_url_from_meta or response.url
+            item['release_code'] = str(release_id) if release_id else ''
+            yield item
+            return
+
         try:
             release_data = json.loads(response.text)
-            release_id = response.meta.get('release_id')
             
             item = HDCDReleaseItem()
             
