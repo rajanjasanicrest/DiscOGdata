@@ -15,27 +15,30 @@ class DiscogsSpider(scrapy.Spider):
     
     # Array of API tokens - add more tokens here
     tokens = [
-        'zZaFIHWHmXNhFbFXzIsuAwGMntcsIfmLOoTzaMTM',
-        'XSciRovaefoXkSYWYacJPLdFBeHTMmFjEqWglzfW',
-        'ehyUVQwoDccixQvjndZJtLObcrIPFFrGtmlHoPDD',
-        'tftkOeWVMLLGeZjjNuYakywofCbqPhofSknKjyiw',
-        'SwGOEacOJRBbRnIsiiaaKIuyuKMSrHAAuFeCrReg',
-        'OkNqNIphTzSgnQPDEpWUGrxrNjrJatXviqWPvxJQ',
-        'dUDCFIDjXmIXrXPZjFOkwLntIqNweYaHJjgIakmv',
-        'QVnIdFnauuhvFhLhQcHNwSLXBBrXqEeDSutsLPGk',
-        'evgflzFHygHckPLMluhhQoagteyxaAuweAENUwDl',
-        'YsOoNdxWgYaNIAWfcNPuGPkccKFHRdqBLgLlrTpx',
-        'ApqQcGKmmTMAZywaRpIWEYlNqMjCsoYfwVXmuiEa',
-        'xvWqYzwZBgoexfBXhZgXVUNmQwJWNKQgVTrmmmbL',
-        'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
-        'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
+        # 'zZaFIHWHmXNhFbFXzIsuAwGMntcsIfmLOoTzaMTM',
+        # 'XSciRovaefoXkSYWYacJPLdFBeHTMmFjEqWglzfW',
+        # 'ehyUVQwoDccixQvjndZJtLObcrIPFFrGtmlHoPDD',
+        # 'tftkOeWVMLLGeZjjNuYakywofCbqPhofSknKjyiw',
+        # 'SwGOEacOJRBbRnIsiiaaKIuyuKMSrHAAuFeCrReg',
+        # 'OkNqNIphTzSgnQPDEpWUGrxrNjrJatXviqWPvxJQ',
+        # 'dUDCFIDjXmIXrXPZjFOkwLntIqNweYaHJjgIakmv',
+        # 'QVnIdFnauuhvFhLhQcHNwSLXBBrXqEeDSutsLPGk',
+        # 'evgflzFHygHckPLMluhhQoagteyxaAuweAENUwDl',
+        # 'YsOoNdxWgYaNIAWfcNPuGPkccKFHRdqBLgLlrTpx',
+        # 'ApqQcGKmmTMAZywaRpIWEYlNqMjCsoYfwVXmuiEa',
+        # 'xvWqYzwZBgoexfBXhZgXVUNmQwJWNKQgVTrmmmbL',
+        # 'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
+        # 'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
         'pkIdJAKWaBMSLPGYKrHfFlozePcIwpjtFiquuSIe',
+        'nGyNehcUtPgXnzdxABhCbXoUnMRWuHTDlNWPzmxG',
+        'erottgbxbtJlpggMdYtKETCsZkiMSegzrskHWuOw',
+        'nSdcExkobAgDqQJoZgFfbEQvVNNMNFgrgAauXCgN',
         # Add more tokens here as needed
     ]
     
     # Default parameters from the curl command (without token)
     default_params = {
-        'format': 'SACD',
+        'format': '8-Track Cartridge',
         'country': 'US',
         'per_page': '100',
         'type': 'release'

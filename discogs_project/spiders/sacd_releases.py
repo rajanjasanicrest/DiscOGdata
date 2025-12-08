@@ -28,6 +28,8 @@ class SACDReleasesSpider(scrapy.Spider):
         'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
         'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
         'pkIdJAKWaBMSLPGYKrHfFlozePcIwpjtFiquuSIe',
+        'NyEESgisNBXaPkURhCRZopOgPNmkBXLDHduyCMEN',
+        'RLWbRHqAplOtMIhlvrGxMqEumChsLvOFzMEPPbQj',
         # Add more tokens here as needed
     ]
     
