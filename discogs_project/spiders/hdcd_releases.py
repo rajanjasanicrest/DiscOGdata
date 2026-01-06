@@ -43,7 +43,7 @@ class HDCDReleasesSpider(scrapy.Spider):
             raise ValueError("At least one token must be provided")
         
         # Input file with release URLs (JSON format)
-        self.input_file = input_file or 'lists/HDCD.json'
+        self.input_file = input_file or 'lists/hdcd.json'
         # Output file where scraped data is stored (JSONL format)
         self.output_file = output_file or 'data/HDCD.jsonl'
         self.release_urls = []

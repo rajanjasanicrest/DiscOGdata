@@ -45,7 +45,7 @@ class SACDReleasesSpider(scrapy.Spider):
             raise ValueError("At least one token must be provided")
         
         # Input file with release URLs (JSON format)
-        self.input_file = input_file or 'lists/SACD.json'
+        self.input_file = input_file or 'lists/sacd.json'
         # Output file where scraped data is stored (JSONL format)
         self.output_file = output_file or 'data/SACD.jsonl'
         self.release_urls = []

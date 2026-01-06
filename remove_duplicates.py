@@ -122,8 +122,8 @@ def main():
     parser.add_argument('input_file', help='Path to input JSONL file')
     parser.add_argument('output_file', nargs='?', default=None,
                        help='Path to output JSONL file (optional)')
-    parser.add_argument('--key', '--key-field', dest='key_field', default='release_code',
-                       help='Field name to use for deduplication (default: release_code)')
+    parser.add_argument('--key', '--key-field', dest='key_field', default='release_id',
+                       help='Field name to use for deduplication (default: release_id)')
     parser.add_argument('--in-place', action='store_true',
                        help='Overwrite the input file with deduplicated results')
     

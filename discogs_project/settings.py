@@ -20,9 +20,9 @@ NEWSPIDER_MODULE = 'discogs_project.spiders'
 # Configure a delay for requests for the same website (default: 0)
 # See https://docs.scrapy.org/en/latest/topics/settings.html#download-delay
 # See also autothrottle settings and docs
-DOWNLOAD_DELAY = 1
+DOWNLOAD_DELAY = 0
 # The download delay setting will honor only one of:
-#CONCURRENT_REQUESTS_PER_DOMAIN = 16
+# CONCURRENT_REQUESTS_PER_DOMAIN = 96  # Allow high concurrency per domain for parallel year processing
 #CONCURRENT_REQUESTS_PER_IP = 16
 
 # Disable cookies (enabled by default)
@@ -51,7 +51,7 @@ DOWNLOADER_MIDDLEWARES = {
 
 # Retry settings - important for handling blocks
 RETRY_ENABLED = True
-RETRY_TIMES = 100  # Retry up to 10 times
+RETRY_TIMES = 3  # Retry up to 10 times
 RETRY_HTTP_CODES = [500, 502, 503, 504, 408, 429, 403]  # Include 403 for blocks
 
 # Enable or disable extensions
@@ -66,7 +66,10 @@ ITEM_PIPELINES = {
     # 'discogs_project.pipelines.CleanS3ImagesPipeline': 300,
     # 'discogs_project.pipelines.JsonAppendPipeline': 400,  # Run after image pipeline
 }
-CONCURRENT_REQUESTS = 4
+CONCURRENT_REQUESTS = 50
+HTTPCACHE_ENABLED = True
+HTTPCACHE_DIR = 'httpcache'
+
 # Images storage settings for ImagesPipeline
 IMAGES_STORE = 's3://salient-discogs-scrap/'
 AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
@@ -102,4 +105,4 @@ TWISTED_REACTOR = 'twisted.internet.asyncioreactor.AsyncioSelectorReactor'
 # ZYTE_SMARTPROXY_URL = "http://api.zyte.com:8011"
 # ZYTE_SMARTPROXY_APIKEY = os.getenv('ZYTE_SMARTPROXY_APIKEY')
 
-LOG_LEVEL = 'DEBUG'
+LOG_LEVEL = 'INFO'

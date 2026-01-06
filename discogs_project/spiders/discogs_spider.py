@@ -15,20 +15,20 @@ class DiscogsSpider(scrapy.Spider):
     
     # Array of API tokens - add more tokens here
     tokens = [
-        # 'zZaFIHWHmXNhFbFXzIsuAwGMntcsIfmLOoTzaMTM',
-        # 'XSciRovaefoXkSYWYacJPLdFBeHTMmFjEqWglzfW',
-        # 'ehyUVQwoDccixQvjndZJtLObcrIPFFrGtmlHoPDD',
-        # 'tftkOeWVMLLGeZjjNuYakywofCbqPhofSknKjyiw',
-        # 'SwGOEacOJRBbRnIsiiaaKIuyuKMSrHAAuFeCrReg',
-        # 'OkNqNIphTzSgnQPDEpWUGrxrNjrJatXviqWPvxJQ',
-        # 'dUDCFIDjXmIXrXPZjFOkwLntIqNweYaHJjgIakmv',
-        # 'QVnIdFnauuhvFhLhQcHNwSLXBBrXqEeDSutsLPGk',
-        # 'evgflzFHygHckPLMluhhQoagteyxaAuweAENUwDl',
-        # 'YsOoNdxWgYaNIAWfcNPuGPkccKFHRdqBLgLlrTpx',
-        # 'ApqQcGKmmTMAZywaRpIWEYlNqMjCsoYfwVXmuiEa',
-        # 'xvWqYzwZBgoexfBXhZgXVUNmQwJWNKQgVTrmmmbL',
-        # 'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
-        # 'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
+        'zZaFIHWHmXNhFbFXzIsuAwGMntcsIfmLOoTzaMTM',
+        'XSciRovaefoXkSYWYacJPLdFBeHTMmFjEqWglzfW',
+        'ehyUVQwoDccixQvjndZJtLObcrIPFFrGtmlHoPDD',
+        'tftkOeWVMLLGeZjjNuYakywofCbqPhofSknKjyiw',
+        'SwGOEacOJRBbRnIsiiaaKIuyuKMSrHAAuFeCrReg',
+        'OkNqNIphTzSgnQPDEpWUGrxrNjrJatXviqWPvxJQ',
+        'dUDCFIDjXmIXrXPZjFOkwLntIqNweYaHJjgIakmv',
+        'QVnIdFnauuhvFhLhQcHNwSLXBBrXqEeDSutsLPGk',
+        'evgflzFHygHckPLMluhhQoagteyxaAuweAENUwDl',
+        'YsOoNdxWgYaNIAWfcNPuGPkccKFHRdqBLgLlrTpx',
+        'ApqQcGKmmTMAZywaRpIWEYlNqMjCsoYfwVXmuiEa',
+        'xvWqYzwZBgoexfBXhZgXVUNmQwJWNKQgVTrmmmbL',
+        'vYsQfvxZSxkXWCOmWNrHseBeGZHZrKIVGXaIzXjc',
+        'gKWmNcrEMcuknGVnDWlaCtsHhTferRCSucFQQwec',
         'pkIdJAKWaBMSLPGYKrHfFlozePcIwpjtFiquuSIe',
         'nGyNehcUtPgXnzdxABhCbXoUnMRWuHTDlNWPzmxG',
         'erottgbxbtJlpggMdYtKETCsZkiMSegzrskHWuOw',
@@ -38,7 +38,7 @@ class DiscogsSpider(scrapy.Spider):
     
     # Default parameters from the curl command (without token)
     default_params = {
-        'format': '8-Track Cartridge',
+        'format': 'Vinyl',
         'country': 'US',
         'per_page': '100',
         'type': 'release'
@@ -68,9 +68,10 @@ class DiscogsSpider(scrapy.Spider):
         country=None,
         per_page=None,
         tokens=None,
-        list_file=None,
+        list_file='vinyl.json',
         state_file=None,
         resume_from_state=True,
+        year=None,
         *args,
         **kwargs,
     ):
@@ -94,14 +95,14 @@ class DiscogsSpider(scrapy.Spider):
             self.params['per_page'] = per_page
         
         # Prepare list/state file paths for deduplication & resume support
-        format_key = (self.params.get('format') or 'discogs').upper().replace(' ', '_')
+        format_key = self.params.get('format').lower()
         self.list_file = list_file or os.path.join('lists', f'{format_key}.json')
         self.state_file = state_file or os.path.join('lists', f'{format_key}_state.json')
         self.resume_from_state = self._to_bool(resume_from_state)
         self.existing_ids = set()
         self.start_page = 1
         self.current_genre_index = 0
-        
+        self.year = year
         # Track 404 URLs for logging
         self.not_found_urls = []
         self.not_found_file = os.path.join('lists', f'{format_key}_404.json')
@@ -199,9 +200,10 @@ class DiscogsSpider(scrapy.Spider):
     
     def start_requests(self):
         """Generate the initial request to the Discogs API"""
+        
         if not self.genres:
             self.logger.info('No genres configured, running without genre filter')
-            request = self._build_request(None, self.start_page)
+            request = self._build_request(None, self.start_page, self.year)
             if request:
                 self.logger.info(f'Starting scrape with URL: {request.url}')
                 self.logger.info(f'Using token pool of {len(self.tokens)} tokens')
@@ -213,7 +215,7 @@ class DiscogsSpider(scrapy.Spider):
             self._clear_progress()
             return
         
-        request = self._build_request(self.current_genre_index, self.start_page)
+        request = self._build_request(self.current_genre_index, self.start_page, self.year)
         if request:
             self.logger.info(f'Starting scrape with URL: {request.url}')
             self.logger.info(f'Using token pool of {len(self.tokens)} tokens')
@@ -300,7 +302,7 @@ class DiscogsSpider(scrapy.Spider):
                     f'Following next page {next_page} for genre {genre if genre else "N/A"}'
                 )
                 self._save_progress(genre_index, next_page)
-                request = self._build_request(genre_index, next_page)
+                request = self._build_request(genre_index, next_page, self.year)
                 if request:
                     yield request
             else:
@@ -311,7 +313,7 @@ class DiscogsSpider(scrapy.Spider):
                         f'"{self.genres[next_genre_index]}"'
                     )
                     self._save_progress(next_genre_index, 1)
-                    request = self._build_request(next_genre_index, 1)
+                    request = self._build_request(next_genre_index, 1, self.year)
                     if request:
                         yield request
                 else:
@@ -323,7 +325,7 @@ class DiscogsSpider(scrapy.Spider):
         except Exception as e:
             self.logger.error(f'Error parsing response: {e}')
 
-    def _build_request(self, genre_index, page):
+    def _build_request(self, genre_index, page, year=None):
         params = self.params.copy()
         genre_value = None
         if genre_index is not None and isinstance(genre_index, int):
@@ -333,6 +335,8 @@ class DiscogsSpider(scrapy.Spider):
             else:
                 self.logger.warning(f'Genre index {genre_index} out of range')
                 return None
+        if year:
+            params['year'] = str(year)
         params['token'] = self.get_random_token()
         params['page'] = str(page)
         url = f"{self.base_url}?{urlencode(params)}"

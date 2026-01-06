@@ -106,7 +106,7 @@ class DiscogsProjectDownloaderMiddleware:
 
 class ConditionalZyteProxyMiddleware:
     def process_request(self, request, spider):
-        if request.meta.get('zyte'):
+        # if request.meta.get('zyte'):
 
             spider.logger.debug("Using Zyte proxy for: %s", request.url)
 
